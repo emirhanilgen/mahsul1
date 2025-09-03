@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsul - Profesyonel Tarım Platformu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 50%, #66BB6A 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1B5E20, #2E7D32);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: headerGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes headerGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .app-logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-tagline {
+            font-size: 13px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .screen {
+            display: none;
+            min-height: calc(100vh - 100px);
+            padding-bottom: 80px;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .welcome-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            color: #1B5E20;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #2E7D32, #4CAF50);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #FF8F00, #FFA726);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 143, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2E7D32;
+            border: 2px solid #2E7D32;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #388E3C, #66BB6A);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #D32F2F, #F44336);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #F57C00, #FF9800);
+            color: white;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            font-size: 24px;
+            color: #1B5E20;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #FAFAFA;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #F44336;
+            background: #FFEBEE;
+        }
+
+        .user-type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .user-type-card {
+            background: #F8F9FA;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-type-card.selected {
+            background: linear-gradient(45deg, #4CAF50, #66BB6A);
+            color: white;
+            border-color: #4CAF50;
+            transform: scale(1.05);
+        }
+
+        .user-type-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .user-type-name {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .dashboard {
+            padding: 0;
+        }
+
+        .user-info {
+            background: linear-gradient(45deg, #2E7D32, #4CAF50);
+            color: white;
+            padding: 25px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .user-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .user-type {
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .user-status {
+            font-size: 12px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .home-content {
+            padding: 20px;
+        }
+
+        .news-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1B5E20;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #4CAF50;
+        }
+
+        .news-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1B5E20;
+            margin-bottom: 8px;
+        }
+
+        .news-content {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .product-form {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-grid {
+            display: grid;
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1B5E20;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FF8F00;
+        }
+
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-detail {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .product-detail strong {
+            color: #1B5E20;
+        }
+
+        .product-farmer {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 15px;
+            padding: 8px 12px;
+            background: #F5F5F5;
+            border-radius: 8px;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+
+        .messages-container {
+            padding: 20px;
+        }
+
+        .chat-list {
+            margin-bottom: 20px;
+        }
+
+        .chat-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .chat-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .chat-name {
+            font-weight: bold;
+            color: #1B5E20;
+            margin-bottom: 5px;
+        }
+
+        .chat-preview {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .chat-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .chat-screen {
+            background: #F5F5F5;
+            height: calc(100vh - 180px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.received .message-bubble {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.sent .message-bubble {
+            background: #4CAF50;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .chat-input-container {
+            background: white;
+            padding: 15px 20px;
+            border-top: 1px solid #E0E0E0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #E0E0E0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .send-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .payment-screen {
+            padding: 20px;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .payment-summary {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #1B5E20;
+            border-top: 2px solid #E0E0E0;
+            padding-top: 10px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #E0E0E0;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            flex: 1;
+            position: relative;
+        }
+
+        .nav-item.active {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: #4CAF50;
+            border-radius: 0 0 3px 3px;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1B5E20;
+            margin-bottom: 15px;
+        }
+
+        .modal-message {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #E8F5E8;
+            color: #1B5E20;
+            border: 1px solid #4CAF50;
+        }
+
+        .alert-error {
+            background: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #F44336;
+        }
+
+        .alert-warning {
+            background: #FFF3E0;
+            color: #E65100;
+            border: 1px solid #FF9800;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #F44336;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-type-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="app-logo">🌾 Mahsul</div>
+            <div class="app-tagline">Profesyonel Tarım Ticaret Platformu</div>
+        </div>
+
+        <!-- Hoş Geldiniz Ekranı -->
+        <div class="screen active" id="welcomeScreen">
+            <div class="welcome-screen">
+                <div class="welcome-icon">🚜</div>
+                <h1 class="welcome-title">Mahsul'e Hoş Geldiniz</h1>
+                <p class="welcome-subtitle">Türkiye'nin en güvenilir tarım ticaret platformunda çiftçiler ve alıcılar güvenle buluşuyor.</p>
+                
+                <button class="btn btn-primary" onclick="showScreen('loginScreen')">
+                    🔑 Giriş Yap
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('registerScreen')">
+                    📝 Üye Ol
+                </button>
+            </div>
+        </div>
+
+        <!-- Giriş Ekranı -->
+        <div class="screen" id="loginScreen">
+            <div class="form-container">
+                <h2 class="form-title">Giriş Yap</h2>
+                <div id="loginAlert"></div>
+                
+                <div class="form-group">
+                    <label class="form-label">E-posta Adresi</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="ornek@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Şifre</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Şifrenizi girin">
+                </div>
+                
+                <button class="btn btn-primary" onclick="login()">
+                    🚀 Giriş Yap
+                </button>
+                <button class="btn btn-outline" onclick="showScreen('registerScreen')">
+                    Hesabınız yok mu? Üye olun
+                </button>
+                <button class="btn btn-outline" onclick="showScreen('welcomeScreen')">
+                    ← Ana Sayfaya Dön
+                </button>
+            </div>
+        </div>
+
+        <!-- Kayıt Ekranı -->
+        <div class="screen" id="registerScreen">
+            <div class="form-container">
+                <h2 class="form-title">Üye Ol</h2>
+                <div id="registerAlert"></div>
+                
+                <div class="form-group">
+                    <label class="form-label">Hesap Türü</label>
+                    <div class="user-type-selector">
+                        <div class="user-type-card" onclick="selectUserType('farmer')">
+                            <span class="user-type-icon">🚜</span>
+                            <div class="user-type-name">Çiftçi</div>
+                        </div>
+                        <div class="user-type-card" onclick="selectUserType('buyer')">
+                            <span class="user-type-icon">🏪</span>
+                            <div class="user-type-name">Alıcı</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ad Soyad</label>
+                    <input type="text" class="form-input" id="registerName" placeholder="Adınız ve soyadınız">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">E-posta Adresi</label>
+                    <input type="email" class="form-input" id="registerEmail" placeholder="ornek@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Telefon Numarası</label>
+                    <input type="tel" class="form-input" id="registerPhone" placeholder="05XX XXX XX XX">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Şehir</label>
+                    <input type="text" class="form-input" id="registerCity" placeholder="Şehriniz">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Şifre</label>
+                    <input type="password" class="form-input" id="registerPassword" placeholder="En az 6 karakter">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Şifre Tekrar</label>
+                    <input type="password" class="form-input" id="registerPasswordConfirm" placeholder="Şifrenizi tekrar girin">
+                </div>
+                
+                <button class="btn btn-primary" onclick="register()">
+                    ✨ Üye Ol
+                </button>
+                <button class="btn btn-outline" onclick="showScreen('loginScreen')">
+                    Zaten hesabınız var mı? Giriş yapın
+                </button>
+                <button class="btn btn-outline" onclick="showScreen('welcomeScreen')">
+                    ← Ana Sayfaya Dön
+                </button>
+            </div>
+        </div>
+
+        <!-- Ana Sayfa -->
+        <div class="screen" id="homeScreen">
+            <div class="home-content">
+                <h3 class="section-title">📰 Tarım Haberleri</h3>
+                <div class="news-section" id="newsSection">
+                    <!-- Haberler buraya dinamik olarak eklenecek -->
+                </div>
+
+                <h3 class="section-title">📊 Platform İstatistikleri</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalProducts">0</div>
+                        <div class="stat-label">Aktif İlan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">Kayıtlı Üye</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">🔥 Son Eklenen Ürünler</h3>
+                <div class="product-grid" id="recentProducts">
+                    <!-- Son ürünler buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="screen" id="dashboardScreen">
+            <div class="dashboard">
+                <div class="user-info">
+                    <div class="user-name" id="userName">Kullanıcı Adı</div>
+                    <div class="user-type" id="userTypeDisplay">Kullanıcı Tipi</div>
+                    <div class="user-status">✅ Aktif Üye</div>
+                </div>
+
+                <div class="stats-grid" style="padding: 20px 20px 0 20px;">
+                    <div class="stat-card">
+                        <div class="stat-number" id="statNumber1">0</div>
+                        <div class="stat-label" id="statLabel1">İstatistik</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="statNumber2">0</div>
+                        <div class="stat-label" id="statLabel2">İstatistik</div>
+                    </div>
+                </div>
+
+                <!-- Çiftçi İçin Ürün Ekleme -->
+                <div id="farmerSection" style="display: none;">
+                    <h3 class="section-title" style="padding: 0 20px;">🌱 Yeni Ürün İlanı</h3>
+                    <div class="product-form">
+                        <div class="form-group">
+                            <label class="form-label">Ürün Adı</label>
+                            <input type="text" class="form-input" id="productName" placeholder="Örn: Domates">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-input" id="productCategory">
+                                <option value="">Kategori Seçin</option>
+                                <option value="sebze">Sebze</option>
+                                <option value="meyve">Meyve</option>
+                                <option value="tahil">Tahıl</option>
+                                <option value="bakliyat">Bakliyat</option>
+                                <option value="diger">Diğer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Miktar (kg)</label>
+                            <input type="number" class="form-input" id="productQuantity" placeholder="1000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Birim Fiyat (₺/kg)</label>
+                            <input type="number" class="form-input" id="productPrice" placeholder="5.50" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Açıklama</label>
+                            <textarea class="form-input" id="productDescription" placeholder="Ürün hakkında detaylı bilgi..." rows="3"></textarea>
+                        </div>
+                        <button class="btn btn-success" onclick="addProduct()">
+                            ➕ İlan Ver
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ürün Listesi -->
+                <h3 class="section-title" id="productsTitle" style="padding: 0 20px;">🛒 Ürünler</h3>
+                <div class="product-grid" id="productsList">
+                    <!-- Ürünler buraya dinamik olarak eklenecek -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mesajlar Ekranı -->
+        <div class="screen" id="messagesScreen">
+            <div class="messages-container">
+                <h3 class="section-title">💬 Mesajlarım</h3>
+                <div class="chat-list" id="chatList">
+                    <!-- Sohbet listesi buraya eklenecek -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sohbet Ekranı -->
+        <div class="screen" id="chatScreen">
+            <div class="chat-screen">
+                <div class="chat-header">
+                    <button class="btn-outline" onclick="showScreen('messagesScreen')" style="padding: 8px 12px; margin: 0;">←</button>
+                    <div>
+                        <div class="chat-name" id="chatPartnerName">Kullanıcı</div>
+                        <div style="font-size: 12px; color: #666;">Çevrimiçi</div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Mesajlar buraya eklenecek -->
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="messageInput" placeholder="Mesajınızı yazın...">
+                    <button class="send-btn" onclick="sendMessage()">📤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ödeme Ekranı -->
+        <div class="screen" id="paymentScreen">
+            <div class="payment-screen">
+                <h3 class="section-title" style="padding: 0 20px; margin-bottom: 20px;">💳 Ödeme</h3>
+                
+                <div class="payment-card">
+                    <h4 style="color: #1B5E20; margin-bottom: 15px;">Ürün Bilgileri</h4>
+                    <div id="paymentProductInfo">
+                        <!-- Ürün bilgileri buraya eklenecek -->
+                    </div>
+                </div>
+
+                <div class="payment-card">
+                    <h4 style="color: #1B5E20; margin-bottom: 15px;">Ödeme Özeti</h4>
+                    <div class="payment-summary" id="paymentSummary">
+                        <!-- Ödeme özeti buraya eklenecek -->
+                    </div>
+                </div>
+
+                <div class="payment-card">
+                    <h4 style="color: #1B5E20; margin-bottom: 15px;">Ödeme Yöntemi</h4>
+                    <div class="form-group">
+                        <label class="form-label">Kart Numarası</label>
+                        <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label class="form-label">Son Kullanma</label>
+                            <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-input" id="cardCvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Kart Sahibi</label>
+                        <input type="text" class="form-input" id="cardHolder" placeholder="Ad Soyad">
+                    </div>
+                </div>
+
+                <div style="padding: 0 20px;">
+                    <button class="btn btn-success" onclick="processPayment()">
+                        💳 Ödemeyi Tamamla
+                    </button>
+                    <button class="btn btn-outline" onclick="showScreen('dashboardScreen')">
+                        ← İptal Et
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profil Ekranı -->
+        <div class="screen" id="profileScreen">
+            <div class="form-container">
+                <h2 class="form-title">👤 Profil Bilgileri</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Ad Soyad</label>
+                    <input type="text" class="form-input" id="profileName" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">E-posta</label>
+                    <input type="email" class="form-input" id="profileEmail" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Telefon</label>
+                    <input type="tel" class="form-input" id="profilePhone" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Şehir</label>
+                    <input type="text" class="form-input" id="profileCity" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Hesap Türü</label>
+                    <input type="text" class="form-input" id="profileType" readonly>
+                </div>
+                
+                <button class="btn btn-warning" onclick="editProfile()">
+                    ✏️ Profili Düzenle
+                </button>
+            </div>
+        </div>
+
+        <!-- Alt Navigasyon -->
+        <div class="bottom-nav" id="bottomNav" style="display: none;">
+            <div class="nav-item active" onclick="switchTab('home')">
+                <span class="nav-icon">🏠</span>
+                <div class="nav-label">Ana Sayfa</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('dashboard')">
+                <span class="nav-icon">📊</span>
+                <div class="nav-label">Panel</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('messages')">
+                <span class="nav-icon">💬</span>
+                <div class="nav-label">Mesajlar</div>
+                <div class="notification-badge" id="messagesBadge" style="display: none;">3</div>
+            </div>
+            <div class="nav-item" onclick="switchTab('profile')">
+                <span class="nav-icon">👤</span>
+                <div class="nav-label">Profil</div>
+            </div>
+            <div class="nav-item" onclick="confirmLogout()">
+                <span class="nav-icon">🚪</span>
+                <div class="nav-label">Çıkış</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modalTitle">Başlık</h3>
+            <p class="modal-message" id="modalMessage">Mesaj</p>
+            <div class="modal-buttons" id="modalButtons">
+                <button class="btn btn-primary" onclick="closeModal()">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Uygulama durumu
+        let currentUser = null;
+        let selectedUserType = null;
+        let currentChatPartner = null;
+        let currentPaymentProduct = null;
+        let products = [];
+        let users = [];
+        let messages = {};
+        let news = [
+            {
+                id: 1,
+                title: "Tarım Destekleri 2024 Yılında Artırıldı",
+                content: "Tarım ve Orman Bakanlığı, çiftçilere verilen desteklerin 2024 yılında %15 artırılacağını açıkladı.",
+                date: "2024-01-15"
+            },
+            {
+                id: 2,
+                title: "Organik Tarım Sertifikasyonu Kolaylaştırıldı",
+                content: "Organik tarım sertifikası almak isteyen üreticiler için yeni düzenlemeler hayata geçirildi.",
+                date: "2024-01-12"
+            },
+            {
+                id: 3,
+                title: "Dijital Tarım Platformları Yaygınlaşıyor",
+                content: "Çiftçiler artık ürünlerini dijital platformlar üzerinden daha kolay satabilecek.",
+                date: "2024-01-10"
+            }
+        ];
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function selectUserType(type) {
+            selectedUserType = type;
+            document.querySelectorAll('.user-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.user-type-card').classList.add('selected');
+        }
+
+        function showAlert(elementId, message, type = 'error') {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const phoneRegex = /^05\d{9}$/;
+            return phoneRegex.test(phone.replace(/\s/g, ''));
+        }
+
+        function validateForm(formData) {
+            const errors = [];
+
+            if (!formData.name || formData.name.length < 2) {
+                errors.push('Ad soyad en az 2 karakter olmalıdır.');
+            }
+
+            if (!validateEmail(formData.email)) {
+                errors.push('Geçerli bir e-posta adresi girin.');
+            }
+
+            if (formData.phone && !validatePhone(formData.phone)) {
+                errors.push('Telefon numarası 05XX XXX XX XX formatında olmalıdır.');
+            }
+
+            if (!formData.city || formData.city.length < 2) {
+                errors.push('Şehir bilgisi gereklidir.');
+            }
+
+            if (!formData.password || formData.password.length < 6) {
+                errors.push('Şifre en az 6 karakter olmalıdır.');
+            }
+
+            if (formData.password !== formData.passwordConfirm) {
+                errors.push('Şifreler eşleşmiyor.');
+            }
+
+            return errors;
+        }
+
+        function register() {
+            const formData = {
+                name: document.getElementById('registerName').value.trim(),
+                email: document.getElementById('registerEmail').value.trim(),
+                phone: document.getElementById('registerPhone').value.trim(),
+                city: document.getElementById('registerCity').value.trim(),
+                password: document.getElementById('registerPassword').value,
+                passwordConfirm: document.getElementById('registerPasswordConfirm').value,
+                type: selectedUserType
+            };
+
+            // Form alanlarını temizle
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.classList.remove('error');
+            });
+
+            if (!selectedUserType) {
+                showAlert('registerAlert', 'Lütfen hesap türünü seçin!');
+                return;
+            }
+
+            const errors = validateForm(formData);
+            if (errors.length > 0) {
+                showAlert('registerAlert', errors.join('<br>'));
+                return;
+            }
+
+            // E-posta kontrolü
+            if (users.find(user => user.email === formData.email)) {
+                showAlert('registerAlert', 'Bu e-posta adresi zaten kayıtlı!');
+                document.getElementById('registerEmail').classList.add('error');
+                return;
+            }
+
+            // Yeni kullanıcı ekle
+            const newUser = {
+                id: Date.now(),
+                email: formData.email,
+                password: formData.password,
+                name: formData.name,
+                phone: formData.phone,
+                city: formData.city,
+                type: formData.type,
+                joinDate: new Date().toISOString().split('T')[0]
+            };
+            users.push(newUser);
+
+            showAlert('registerAlert', 'Kayıt başarılı! Giriş yapabilirsiniz.', 'success');
+            
+            setTimeout(() => {
+                showScreen('loginScreen');
+                // Formu temizle
+                document.getElementById('registerName').value = '';
+                document.getElementById('registerEmail').value = '';
+                document.getElementById('registerPhone').value = '';
+                document.getElementById('registerCity').value = '';
+                document.getElementById('registerPassword').value = '';
+                document.getElementById('registerPasswordConfirm').value = '';
+                selectedUserType = null;
+                document.querySelectorAll('.user-type-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+            }, 2000);
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showAlert('loginAlert', 'Lütfen e-posta ve şifrenizi girin!');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showAlert('loginAlert', 'Geçerli bir e-posta adresi girin!');
+                return;
+            }
+
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showAlert('loginAlert', 'E-posta veya şifre hatalı!');
+                return;
+            }
+
+            currentUser = user;
+            showDashboard();
+        }
+
+        function showDashboard() {
+            showScreen('homeScreen');
+            document.getElementById('bottomNav').style.display = 'flex';
+
+            // Kullanıcı bilgilerini güncelle
+            updateUserInfo();
+            updateHomeScreen();
+            updateStats();
+            displayProducts();
+            loadMessages();
+        }
+
+        function updateUserInfo() {
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userTypeDisplay').textContent = 
+                currentUser.type === 'farmer' ? '🚜 Çiftçi Üyesi' : '🏪 Alıcı Üyesi';
+
+            // Profil bilgilerini doldur
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone || '';
+            document.getElementById('profileCity').value = currentUser.city || '';
+            document.getElementById('profileType').value = 
+                currentUser.type === 'farmer' ? 'Çiftçi' : 'Alıcı';
+        }
+
+        function updateHomeScreen() {
+            // Haberleri göster
+            const newsContainer = document.getElementById('newsSection');
+            newsContainer.innerHTML = news.map(item => `
+                <div class="news-card">
+                    <div class="news-title">${item.title}</div>
+                    <div class="news-content">${item.content}</div>
+                    <div class="news-date">${formatDate(item.date)}</div>
+                </div>
+            `).join('');
+
+            // Platform istatistikleri
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalUsers').textContent = users.length;
+
+            // Son eklenen ürünler
+            const recentProducts = products.slice(-3).reverse();
+            const recentContainer = document.getElementById('recentProducts');
+            
+            if (recentProducts.length === 0) {
+                recentContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #666;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📦</div>
+                        <p>Henüz ürün ilanı bulunmuyor.</p>
+                    </div>
+                `;
+            } else {
+                recentContainer.innerHTML = recentProducts.map(product => `
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-price">₺${product.price.toFixed(2)}/kg</div>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-detail">
+                                <strong>Miktar:</strong> ${product.quantity} kg
+                            </div>
+                            <div class="product-detail">
+                                <strong>Kategori:</strong> ${product.category}
+                            </div>
+                        </div>
+                        <div class="product-farmer">Çiftçi: ${product.farmer} - ${product.city}</div>
+                        ${currentUser.type === 'buyer' ? `
+                            <button class="btn btn-success btn-small" onclick="startPurchase(${product.id})">
+                                🛒 İncele
+                            </button>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+        }
+
+        function updateStats() {
+            if (currentUser.type === 'farmer') {
+                const myProducts = products.filter(p => p.farmerEmail === currentUser.email);
+                const totalQuantity = myProducts.reduce((sum, p) => sum + p.quantity, 0);
+                
+                document.getElementById('statNumber1').textContent = myProducts.length;
+                document.getElementById('statLabel1').textContent = 'Aktif İlanım';
+                document.getElementById('statNumber2').textContent = totalQuantity;
+                document.getElementById('statLabel2').textContent = 'Toplam Stok (kg)';
+
+                document.getElementById('farmerSection').style.display = 'block';
+                document.getElementById('productsTitle').textContent = '🌾 İlanlarım';
+            } else {
+                const availableProducts = products.filter(p => p.quantity > 0);
+                document.getElementById('statNumber1').textContent = availableProducts.length;
+                document.getElementById('statLabel1').textContent = 'Mevcut İlan';
+                document.getElementById('statNumber2').textContent = products.filter(p => p.city === currentUser.city).length;
+                document.getElementById('statLabel2').textContent = 'Şehrimdeki İlan';
+
+                document.getElementById('farmerSection').style.display = 'none';
+                document.getElementById('productsTitle').textContent = '🛒 Satın Alınabilir Ürünler';
+            }
+        }
+
+        function addProduct() {
+            const name = document.getElementById('productName').value.trim();
+            const category = document.getElementById('productCategory').value;
+            const quantity = parseInt(document.getElementById('productQuantity').value);
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const description = document.getElementById('productDescription').value.trim();
+
+            if (!name || !category || !quantity || !price) {
+                showModal('Hata', 'Lütfen tüm zorunlu alanları doldurun!');
+                return;
+            }
+
+            if (quantity <= 0 || price <= 0) {
+                showModal('Hata', 'Miktar ve fiyat 0\'dan büyük olmalıdır!');
+                return;
+            }
+
+            const newProduct = {
+                id: Date.now(),
+                name,
+                category,
+                quantity,
+                price,
+                description,
+                farmer: currentUser.name,
+                farmerEmail: currentUser.email,
+                city: currentUser.city,
+                phone: currentUser.phone,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            products.push(newProduct);
+
+            // Formu temizle
+            document.getElementById('productName').value = '';
+            document.getElementById('productCategory').value = '';
+            document.getElementById('productQuantity').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productDescription').value = '';
+
+            showModal('Başarılı', 'Ürün ilanınız başarıyla yayınlandı!');
+            updateStats();
+            displayProducts();
+            updateHomeScreen();
+        }
+
+        function displayProducts() {
+            const container = document.getElementById('productsList');
+            let productsToShow;
+
+            if (currentUser.type === 'farmer') {
+                productsToShow = products.filter(p => p.farmerEmail === currentUser.email);
+            } else {
+                productsToShow = products.filter(p => p.quantity > 0 && p.farmerEmail !== currentUser.email);
+            }
+
+            if (productsToShow.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #666;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📦</div>
+                        <p>${currentUser.type === 'farmer' ? 'Henüz ürün ilanınız bulunmuyor.' : 'Henüz satın alınabilir ürün bulunmuyor.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = productsToShow.map(product => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">₺${product.price.toFixed(2)}/kg</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-detail">
+                            <strong>Kategori:</strong> ${product.category}
+                        </div>
+                        <div class="product-detail">
+                            <strong>Miktar:</strong> ${product.quantity} kg
+                        </div>
+                        <div class="product-detail">
+                            <strong>Toplam Değer:</strong> ₺${(product.quantity * product.price).toFixed(2)}
+                        </div>
+                        <div class="product-detail">
+                            <strong>Tarih:</strong> ${formatDate(product.date)}
+                        </div>
+                    </div>
+                    ${product.description ? `
+                        <div style="font-size: 13px; color: #666; margin: 10px 0; padding: 10px; background: #F5F5F5; border-radius: 8px;">
+                            ${product.description}
+                        </div>
+                    ` : ''}
+                    ${currentUser.type === 'buyer' ? `
+                        <div class="product-farmer">
+                            📍 ${product.city} - ${product.farmer}
+                            ${product.phone ? ` - ${product.phone}` : ''}
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-success btn-small" onclick="startPurchase(${product.id})">
+                                🛒 Satın Al
+                            </button>
+                            <button class="btn btn-outline btn-small" onclick="startChat('${product.farmerEmail}', '${product.farmer}')">
+                                💬 Mesaj Gönder
+                            </button>
+                        </div>
+                    ` : `
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-warning btn-small" onclick="editProduct(${product.id})">
+                                ✏️ Düzenle
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="deleteProduct(${product.id})">
+                                🗑️ Sil
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function startPurchase(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            currentPaymentProduct = product;
+            showPaymentScreen();
+        }
+
+        function showPaymentScreen() {
+            showScreen('paymentScreen');
+            
+            const product = currentPaymentProduct;
+            const subtotal = product.quantity * product.price;
+            const commission = subtotal * 0.03; // %3 komisyon
+            const total = subtotal + commission;
+
+            document.getElementById('paymentProductInfo').innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <strong>${product.name}</strong>
+                    <span>${product.quantity} kg</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Birim Fiyat:</span>
+                    <span>₺${product.price.toFixed(2)}/kg</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>Çiftçi:</span>
+                    <span>${product.farmer}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Şehir:</span>
+                    <span>${product.city}</span>
+                </div>
+            `;
+
+            document.getElementById('paymentSummary').innerHTML = `
+                <div class="summary-row">
+                    <span>Ürün Tutarı:</span>
+                    <span>₺${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Platform Komisyonu (%3):</span>
+                    <span>₺${commission.toFixed(2)}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Toplam:</span>
+                    <span>₺${total.toFixed(2)}</span>
+                </div>
+            `;
+
+            // Kart sahibi adını otomatik doldur
+            document.getElementById('cardHolder').value = currentUser.name;
+        }
+
+        function processPayment() {
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCvv = document.getElementById('cardCvv').value;
+            const cardHolder = document.getElementById('cardHolder').value.trim();
+
+            if (!cardNumber || !cardExpiry || !cardCvv || !cardHolder) {
+                showModal('Hata', 'Lütfen tüm kart bilgilerini doldurun!');
+                return;
+            }
+
+            if (cardNumber.length !== 16) {
+                showModal('Hata', 'Kart numarası 16 haneli olmalıdır!');
+                return;
+            }
+
+            if (cardCvv.length !== 3) {
+                showModal('Hata', 'CVV 3 haneli olmalıdır!');
+                return;
+            }
+
+            // Ödeme işlemi simülasyonu
+            showModal('İşlem Yapılıyor', 'Ödemeniz işleniyor, lütfen bekleyin...');
+            
+            setTimeout(() => {
+                // Ürünü listeden kaldır
+                const productIndex = products.findIndex(p => p.id === currentPaymentProduct.id);
+                if (productIndex !== -1) {
+                    products.splice(productIndex, 1);
+                }
+
+                closeModal();
+                showModal('Başarılı', `Ödemeniz başarıyla tamamlandı! Çiftçi ${currentPaymentProduct.farmer} ile iletişime geçilecektir. Sipariş numaranız: #${Date.now()}`);
+                
+                // Çiftçiye mesaj gönder
+                sendSystemMessage(currentPaymentProduct.farmerEmail, 
+                    `${currentUser.name} adlı alıcı ${currentPaymentProduct.name} ürününüzü satın aldı. İletişim: ${currentUser.phone || currentUser.email}`);
+
+                setTimeout(() => {
+                    showScreen('dashboardScreen');
+                    updateStats();
+                    displayProducts();
+                    updateHomeScreen();
+                }, 3000);
+            }, 2000);
+        }
+
+        function startChat(partnerEmail, partnerName) {
+            currentChatPartner = { email: partnerEmail, name: partnerName };
+            showScreen('chatScreen');
+            document.getElementById('chatPartnerName').textContent = partnerName;
+            loadChatMessages();
+        }
+
+        function loadMessages() {
+            const chatList = document.getElementById('chatList');
+            const userChats = Object.keys(messages).filter(chatId => 
+                chatId.includes(currentUser.email)
+            );
+
+            if (userChats.length === 0) {
+                chatList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #666;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">💬</div>
+                        <p>Henüz mesajınız bulunmuyor.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            chatList.innerHTML = userChats.map(chatId => {
+                const chatMessages = messages[chatId] || [];
+                const lastMessage = chatMessages[chatMessages.length - 1];
+                const partnerEmail = chatId.split('_').find(email => email !== currentUser.email);
+                const partner = users.find(u => u.email === partnerEmail);
+                
+                return `
+                    <div class="chat-item" onclick="startChat('${partnerEmail}', '${partner ? partner.name : 'Kullanıcı'}')">
+                        <div class="chat-name">${partner ? partner.name : 'Kullanıcı'}</div>
+                        <div class="chat-preview">${lastMessage ? lastMessage.text : 'Henüz mesaj yok'}</div>
+                        <div class="chat-time">${lastMessage ? formatTime(lastMessage.time) : ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadChatMessages() {
+            const chatId = getChatId(currentUser.email, currentChatPartner.email);
+            const chatMessages = messages[chatId] || [];
+            
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = chatMessages.map(msg => `
+                <div class="message ${msg.sender === currentUser.email ? 'sent' : 'received'}">
+                    <div class="message-bubble">
+                        ${msg.text}
+                        <div class="message-time">${formatTime(msg.time)}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            const chatId = getChatId(currentUser.email, currentChatPartner.email);
+            if (!messages[chatId]) {
+                messages[chatId] = [];
+            }
+
+            const message = {
+                sender: currentUser.email,
+                text: text,
+                time: new Date().toISOString()
+            };
+
+            messages[chatId].push(message);
+            input.value = '';
+            loadChatMessages();
+        }
+
+        function sendSystemMessage(recipientEmail, text) {
+            const chatId = getChatId(currentUser.email, recipientEmail);
+            if (!messages[chatId]) {
+                messages[chatId] = [];
+            }
+
+            const message = {
+                sender: 'system',
+                text: text,
+                time: new Date().toISOString()
+            };
+
+            messages[chatId].push(message);
+        }
+
+        function getChatId(email1, email2) {
+            return [email1, email2].sort().join('_');
+        }
+
+        function editProduct(productId) {
+            showModal('Bilgi', 'Ürün düzenleme özelliği yakında eklenecektir.');
+        }
+
+        function deleteProduct(productId) {
+            showConfirmModal('Ürün Sil', 'Bu ürün ilanını silmek istediğinizden emin misiniz?', () => {
+                const productIndex = products.findIndex(p => p.id === productId);
+                if (productIndex !== -1) {
+                    products.splice(productIndex, 1);
+                    showModal('Başarılı', 'Ürün ilanı başarıyla silindi!');
+                    updateStats();
+                    displayProducts();
+                    updateHomeScreen();
+                }
+            });
+        }
+
+        function editProfile() {
+            showModal('Bilgi', 'Profil düzenleme özelliği yakında eklenecektir.');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.nav-item').classList.add('active');
+
+            switch(tab) {
+                case 'home':
+                    showScreen('homeScreen');
+                    updateHomeScreen();
+                    break;
+                case 'dashboard':
+                    showScreen('dashboardScreen');
+                    displayProducts();
+                    break;
+                case 'messages':
+                    showScreen('messagesScreen');
+                    loadMessages();
+                    break;
+                case 'profile':
+                    showScreen('profileScreen');
+                    break;
+            }
+        }
+
+        function confirmLogout() {
+            showConfirmModal('Çıkış Yap', 'Çıkış yapmak istediğinizden emin misiniz?', logout);
+        }
+
+        function logout() {
+            currentUser = null;
+            currentChatPartner = null;
+            currentPaymentProduct = null;
+            document.getElementById('bottomNav').style.display = 'none';
+            showScreen('welcomeScreen');
+            
+            // Formu temizle
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalButtons').innerHTML = `
+                <button class="btn btn-primary" onclick="closeModal()">Tamam</button>
+            `;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalButtons').innerHTML = `
+                <button class="btn btn-outline" onclick="closeModal()">İptal</button>
+                <button class="btn btn-danger" onclick="closeModal(); (${onConfirm})();">Evet</button>
+            `;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('tr-TR');
+        }
+
+        function formatTime(timeString) {
+            const date = new Date(timeString);
+            return date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Kart numarası formatı
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Kart son kullanma formatı
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV sadece rakam
+        document.getElementById('cardCvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+
+        // Enter tuşu ile giriş
+        document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // Enter tuşu ile mesaj gönderme
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Modal dışına tıklayınca kapat
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Uygulama başlatma
+        function initApp() {
+            // Demo veriler
+            users.push(
+                {
+                    id: 1,
+                    email: 'ahmet@ciftci.com',
+                    password: '123456',
+                    name: 'Ahmet Yılmaz',
+                    phone: '05321234567',
+                    city: 'Antalya',
+                    type: 'farmer',
+                    joinDate: '2024-01-01'
+                },
+                {
+                    id: 2,
+                    email: 'fatma@alici.com',
+                    password: '123456',
+                    name: 'Fatma Demir',
+                    phone: '05339876543',
+                    city: 'İstanbul',
+                    type: 'buyer',
+                    joinDate: '2024-01-05'
+                }
+            );
+
+            products.push(
+                {
+                    id: 1,
+                    name: 'Domates',
+                    category: 'sebze',
+                    quantity: 500,
+                    price: 6.50,
+                    description: 'Taze ve organik domates. Sera üretimi.',
+                    farmer: 'Ahmet Yılmaz',
+                    farmerEmail: 'ahmet@ciftci.com',
+                    city: 'Antalya',
+                    phone: '05321234567',
+                    date: '2024-01-10'
+                },
+                {
+                    id: 2,
+                    name: 'Salatalık',
+                    category: 'sebze',
+                    quantity: 300,
+                    price: 4.20,
+                    description: 'Taze salatalık, günlük hasat.',
+                    farmer: 'Ahmet Yılmaz',
+                    farmerEmail: 'ahmet@ciftci.com',
+                    city: 'Antalya',
+                    phone: '05321234567',
+                    date: '2024-01-12'
+                }
+            );
+        }
+
+        // Uygulamayı başlat
+        initApp();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978cd2e222cc89de',t:'MTc1NjgxNDE4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
